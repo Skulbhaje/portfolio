@@ -34,13 +34,13 @@
 
 /* Independent website cards share the project grid and action styles. */
 .independent-projects{margin-top:2.4rem}.independent-projects>h3{margin-bottom:1rem}
-.website-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.1rem;margin-top:auto;padding-top:.8rem}
 .project-copy .project-actions .text-link{padding-top:0;margin-top:0;min-height:32px}
 .live-project-link{white-space:normal}.live-project-link:hover{text-decoration:underline}
 .case-content>.live-project-link{margin-top:.5rem;margin-bottom:1rem}
 .project-visual.nirvana{background:linear-gradient(135deg,#fff6dc,#76c0ec)}
 .project-visual.fitness{background:linear-gradient(135deg,#313431,#101211)}
+.project-visual.aai{background:linear-gradient(135deg,#e7e2f3,#f3dfc3)}
 .website-preview{width:100%;min-width:0;border:1px solid #b8bbcb;border-radius:11px 11px 0 0;background:#fff;box-shadow:0 8px 25px #1b28472a;overflow:hidden}
 .website-preview-body{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem;min-height:145px}
 .website-preview-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
@@ -56,8 +56,11 @@
 .fitness .website-preview-copy small,.fitness .website-preview-icon{color:#d6ff38}
 .fitness .website-preview-copy span{background:#d6ff38;color:#101211}
 .fitness .website-preview-icon{background:#333632}
+.aai .website-preview-body{background:#f7f7fb;color:#263454}
+.aai .website-preview-copy span{background:#553d79;color:#fff}
+.aai .website-preview-icon{background:#e7e2f3;color:#553d79}
 .case-content .website-preview{max-width:430px}
-@media(max-width:560px){.website-grid{grid-template-columns:1fr}.website-preview-body{padding:.8rem}}
+@media(max-width:560px){.website-preview-body{padding:.8rem}}
 
 /* Learning resources and in-site PDF reader. */
 .learning-library-callout{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.3rem;margin-bottom:2.5rem}
