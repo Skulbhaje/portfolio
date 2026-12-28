@@ -1,0 +1,2 @@
+import { PageHeading,ContactBand } from '@/components/ui';import Work from '@/components/work';export const metadata={title:'Work'};
+export default function Page(){return <><PageHeading title="Work" description="Selected enterprise products, financial workflows and applications I've contributed to across my career." eyebrow="CASE STUDIES"/><section className="container section"><Work/><p className="disclaimer">Project previews represent the concepts and workflows, not confidential client interfaces.</p></section><div className="container section"><ContactBand/></div></>}
