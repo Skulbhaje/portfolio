@@ -3,6 +3,29 @@ import path from 'node:path';
 const base=process.env.NEXT_PUBLIC_BASE_PATH||'';
 const routes=['','work','about','lab','writing','learning','hire','resume','blog/microfrontends','blog/design-tokens','blog/api-contracts','blog/testing-journeys'];
 const errors=[];
+const libraryRoute='learning/resources';
+routes.push(libraryRoute);
+const libraryFile=path.join('out',libraryRoute,'index.html');
+if(fs.existsSync(libraryFile)){
+ const libraryHtml=fs.readFileSync(libraryFile,'utf8');
+ const prefix=base+'/'+libraryRoute+'/';
+ const readerRoutes=[...new Set([...libraryHtml.matchAll(/href="([^"]+)"/g)]
+  .map(match=>match[1]).filter(href=>href.startsWith(prefix)&&href.slice(prefix.length).match(/^[a-z0-9-]+\/$/))
+  .map(href=>href.slice(base.length+1,-1)))];
+ routes.push(...readerRoutes);
+ const pdfs=fs.readdirSync('public/learning-pdfs').filter(file=>file.endsWith('.pdf'));
+ if(readerRoutes.length!==pdfs.length)errors.push('Learning library: each PDF must have a reader route');
+ for(const pdf of pdfs){
+  const relative='learning-pdfs/'+pdf;
+  const file=path.join('out',relative);
+  if(!libraryHtml.includes('href="'+base+'/'+relative+'"'))errors.push('Learning library: missing download '+pdf);
+  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(fs.readFileSync(path.join('public',relative))))errors.push('Missing or changed PDF '+pdf);
+ }
+ for(const required of ['pdfjs/pdf.worker.min.mjs','pdfjs/LICENSE','pdfjs/cmaps','pdfjs/standard_fonts','pdfjs/wasm','pdfjs/iccs']){
+  if(!fs.existsSync(path.join('out',required)))errors.push('Missing PDF.js asset '+required);
+ }
+}
+
 for(const route of routes){
  const file=path.join('out',route,'index.html');
  if(!fs.existsSync(file)){errors.push('Missing route '+route);continue}
