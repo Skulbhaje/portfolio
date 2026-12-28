@@ -51,6 +51,16 @@ The intended public URL is https://skulbhaje.github.io/portfolio/.
 
 The GitHub Pages workflow uses static export, so no server-side API routes or middleware should be added. Use email links or a deliberately configured external service for contact.
 
+### Optional Docker export
+
+The Dockerfile builds the same `/portfolio` static export for GitHub Pages; it does not run a web server or deploy the site. Export the files locally with Docker Buildx:
+
+```bash
+docker buildx build --target github-pages --output type=local,dest=./out .
+```
+
+GitHub Actions remains the deployment path described above.
+
 ## Check before publishing
 
 Review the portrait, contact details, project descriptions and draft technical notes. The site includes email, phone, LinkedIn and GitHub per the owner’s chosen contact preferences. Verify any new article or project claims before publishing.
