@@ -6,21 +6,24 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "npx serve out",
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "predev": "node scripts/prepare-pdfjs.mjs",
+    "prebuild": "node scripts/prepare-pdfjs.mjs"
   },
   "dependencies": {
-    "next": "16.5.3",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "lucide-react": "^0.468.0",
     "@fontsource-variable/inter": "^5.2.5",
     "@fontsource-variable/space-grotesk": "^5.2.10",
-    "@fontsource/atkinson-hyperlegible": "^5.2.6"
+    "@fontsource/atkinson-hyperlegible": "^5.2.6",
+    "lucide-react": "^0.468.0",
+    "next": "16.5.3",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0"
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.3"
   }
 }

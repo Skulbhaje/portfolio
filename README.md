@@ -21,6 +21,8 @@ The static production build is in `out/`. Use the build output with any static w
 - `src/content/profile.ts`: name, role, headshot, email, phone, social URLs, summary, experience, skill groups, learning topics, education.
 - `src/content/projects.ts`: project summaries, case study details, tags, categories, status.
 - `src/content/articles.ts`: draft technical notes, sections, article URLs.
+- `src/content/resources.ts`: learning PDF titles, categories, descriptions, filenames, page counts and file sizes.
+- `public/learning-pdfs/`: the original PDF files used by the resource library and reader.
 - `src/content/navigation.ts`: main navigation.
 - `src/lib/themes.ts`: available theme and accent metadata, preference defaults.
 - `src/styles/globals.css`: actual theme tokens, typography, reusable styles and responsive layouts.
@@ -29,6 +31,12 @@ The static production build is in `out/`. Use the build output with any static w
 - `src/app/`: route entry points.
 
 The project case study previews are concept illustrations; they do not depict actual proprietary client interfaces. Technical notes are original draft content, not claims of prior publication. No public open-source activity is claimed unless verified.
+
+## Learning resource library
+
+The Learning page links to `/learning/resources/`; each entry has its own static reader route and direct download. To add a document, place a PDF in `public/learning-pdfs/` with a URL-safe filename and add its metadata to `src/content/resources.ts`. The application generates the library and reader routes from the same data.
+
+The viewer renders pages locally using PDF.js and a version-matched worker copied into `public/pdfjs/` by the prebuild/predev script. Generated reader assets are not committed. No third-party viewer or runtime service is required. The reader includes page navigation, page-number jump, zoom and extracted page text; the original document is downloadable unchanged. PDF content is published publicly through Pages, so only include files you are allowed to redistribute.
 
 ## GitHub Pages
 
