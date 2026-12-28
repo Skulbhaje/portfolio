@@ -19,7 +19,7 @@ The static production build is in `out/`. Use the build output with any static w
 ## Content updates
 
 - `src/content/profile.ts`: name, role, headshot, email, phone, social URLs, summary, experience, skill groups, learning topics, education.
-- `src/content/about.ts`: introduction video URL and LinkedIn recommendation excerpts. The YouTube video must be public or unlisted and allow embedding for visitors to play it.
+- `src/content/about.ts`: introduction video and poster paths, and LinkedIn recommendation excerpts. The MP4 and WebP poster are self-hosted in `public/media/`.
 - `src/content/projects.ts`: project summaries, case study details, tags, categories, status.
 - `src/content/articles.ts`: draft technical notes, sections, article URLs.
 - `src/content/resources.ts`: learning PDF titles, categories, descriptions, filenames, page counts and file sizes.

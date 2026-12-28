@@ -1,8 +1,9 @@
 // Professional highlights. Keep recommendation excerpts faithful to the supplied source.
 export const introductionVideo = {
-  id: '3HisBWL7ARU',
   title: 'Introduction video — Shailendra Kulbhaje',
-  watchUrl: 'https://youtu.be/3HisBWL7ARU',
+  src: (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/media/story.mp4',
+  poster: (process.env.NEXT_PUBLIC_BASE_PATH || '') + '/media/story-poster.webp',
+  durationLabel: '40 seconds',
 };
 
 export type Recommendation = {

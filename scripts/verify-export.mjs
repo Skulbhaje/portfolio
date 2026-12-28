@@ -30,7 +30,7 @@ for(const route of routes){
  const file=path.join('out',route,'index.html');
  if(!fs.existsSync(file)){errors.push('Missing route '+route);continue}
  const html=fs.readFileSync(file,'utf8');
- for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+ for(const m of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
   const href=m[1];
   if(href==="/" && html.slice(Math.max(0,m.index-25),m.index).includes("preconnect"))continue;
   if(!href.startsWith('/')||href.startsWith('//'))continue;
