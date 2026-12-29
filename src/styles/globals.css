@@ -149,3 +149,26 @@ html[dir="rtl"] .language-dialog{direction:ltr;text-align:left}
 html[dir="rtl"] .desktop-nav a{white-space:normal;text-align:center}
 html[dir="rtl"] .project-copy,html[dir="rtl"] .article-card{overflow-wrap:anywhere}
 @media(max-width:400px){.header-tools{gap:2px}.header-tools .icon-button,.search-trigger{min-width:32px}.wordmark-name{font-size:.9rem}.language-body{padding:1rem}}
+
+/* Structured engineering-note content: static, theme-aware and readable on mobile. */
+.article-prose{min-width:0;overflow-wrap:anywhere}
+.article-prose section{scroll-margin-top:100px}
+.article-prose .article-code,.article-prose .article-flow{margin:1.25rem 0 1.5rem;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.article-code figcaption,.article-flow figcaption{padding:.7rem 1rem;border-bottom:1px solid var(--line);font-size:.84rem;font-weight:700;color:var(--muted)}
+.article-code pre{margin:0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;direction:ltr;text-align:left;font-size:.88rem;line-height:1.65;background:var(--soft);color:var(--ink);unicode-bidi:isolate;tab-size:2}
+.article-code code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:inherit}
+.article-flow ol{margin:0;padding:1.05rem 1rem;list-style:none;counter-reset:article-step;display:grid;gap:0}
+.article-flow li{counter-increment:article-step;position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:.75rem;align-items:start;padding-bottom:.95rem}
+.article-flow li:last-child{padding-bottom:0}
+.article-flow li:not(:last-child)::after{content:"";width:2px;background:var(--line);position:absolute;inset-inline-start:16px;top:34px;bottom:0}
+.article-flow li::before{content:counter(article-step);display:grid;place-items:center;width:34px;height:34px;font-size:.85rem;font-weight:750;color:var(--accent);background:var(--soft);border-radius:50%;border:1px solid var(--line);z-index:1}
+.article-flow li>div{border:1px solid var(--line);padding:.6rem .85rem;border-radius:9px;min-width:0}
+.article-flow strong{display:block;font-size:.96rem;line-height:1.35}
+.article-flow li span{display:block;color:var(--muted);font-size:.88rem;line-height:1.5;margin-top:.2rem}
+.article-list-block,.article-reference-list{margin:1rem 0;padding-inline-start:1.5rem}
+.article-list-block li,.article-reference-list li{padding:.25rem 0;overflow-wrap:anywhere}
+.article-list-block li::marker,.article-reference-list li::marker{color:var(--accent)}
+.article-reference-list a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.article-prose a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+.article-card,.article-row>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.article-prose section{scroll-margin-top:82px}.article-code pre{padding:.8rem;font-size:.82rem}.article-flow ol{padding:.8rem}.article-flow li{grid-template-columns:30px minmax(0,1fr);gap:.55rem}.article-flow li::before{width:30px;height:30px}.article-flow li:not(:last-child)::after{inset-inline-start:14px;top:30px}.article-flow li>div{padding:.5rem .65rem}}
