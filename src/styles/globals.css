@@ -133,3 +133,19 @@
 .experience-company{display:flex;align-items:center;gap:.7rem;min-width:0;margin-bottom:.35rem}
 .experience-company img{display:block;width:44px;height:44px;flex:none;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px}
 .experience-company h4{min-width:0}
+
+/* Global, opt-in website translation. */
+.language-dialog{width:min(530px,calc(100vw - 32px))}
+.language-body{padding:1.15rem 1.3rem 1.4rem;display:grid;gap:1rem}
+.language-body p{margin:0}
+.language-section{display:grid;gap:.65rem;border:1px solid var(--line);border-radius:12px;padding:1rem;background:var(--bg)}
+.language-section[hidden]{display:none}
+.language-label{font-weight:700;color:var(--ink)}
+.language-note{font-size:.85rem;line-height:1.5}
+.language-section select,#portfolio-translate-widget select{width:100%;max-width:100%;min-height:44px;padding:.5rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.language-section .button{justify-self:start;white-space:normal;text-align:start}
+.language-body>.button{justify-self:start;white-space:normal;text-align:start}
+html[dir="rtl"] .language-dialog{direction:ltr;text-align:left}
+html[dir="rtl"] .desktop-nav a{white-space:normal;text-align:center}
+html[dir="rtl"] .project-copy,html[dir="rtl"] .article-card{overflow-wrap:anywhere}
+@media(max-width:400px){.header-tools{gap:2px}.header-tools .icon-button,.search-trigger{min-width:32px}.wordmark-name{font-size:.9rem}.language-body{padding:1rem}}
