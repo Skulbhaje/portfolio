@@ -158,7 +158,10 @@ export default function About() {
                     {e.period} · {e.location}
                   </div>
                   <div className="card career-card">
-                    <h3>{e.company}</h3>
+                    <div className="experience-company">
+                      <img src={e.logo} alt="" width={44} height={44} />
+                      <h3>{e.company}</h3>
+                    </div>
                     <strong>{e.role}</strong>
                     <ul className="check-list">
                       {e.details.map((d) => (
