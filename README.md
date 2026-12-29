@@ -20,8 +20,6 @@ For a local static preview with `npm run start`, build without `NEXT_PUBLIC_BASE
 ## Content updates
 
 - `src/content/profile.ts`: name, role, headshot, email, phone, social URLs, summary, experience, skill groups, learning topics, education.
-- `src/content/skill-logos.ts`: logo paths, display names, concise skill details and verified related project IDs for the homepage skills wall. Skills are derived from the profile, including new items without logo mappings.
-- `public/assets/skills/`: locally hosted technology logos and attribution notices; unbranded skills use Lucide icons.
 - `src/content/about.ts`: introduction video and poster paths, and LinkedIn recommendation excerpts. The MP4 and WebP poster are self-hosted in `public/media/`.
 - `src/content/projects.ts`: project summaries, case study details, tags, categories, status.
 - `src/content/articles.ts`: draft technical notes, sections, article URLs.
