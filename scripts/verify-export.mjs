@@ -40,7 +40,7 @@ for(const route of routes){
   if(!fs.existsSync(target)&&!fs.existsSync(path.join(target,'index.html')))errors.push(route+': missing '+href);
  }
  if(!html.includes('Shailendra'))errors.push(route+': branding missing');
- if(route==='' && (!html.includes('id="technical-skills"') || !html.includes(base+'/assets/skills/')))errors.push('Homepage skills wall or logo assets missing');
+ if(route==='' && html.includes('id="technical-skills"'))errors.push('Unexpected homepage skills wall');
  if(!html.includes('aria-label="Change language"'))errors.push(route+': language control missing');
  if(/<script[^>]+src="https:\/\/cdn\.gtranslate\.net/i.test(html))errors.push(route+': translation script must be opt-in');
 }
