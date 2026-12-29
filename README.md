@@ -1,7 +1,7 @@
 # Shailendra Kulbhaje | Engineering portfolio
 
 Next.js App Router · TypeScript · local fonts · custom CSS design tokens · static export.
-All content is static. No backend, account, analytics, or external API is needed. Preferences are stored only on the current device.
+All content is static. No backend, account or analytics is required. Preferences are stored on the current device. Optional machine translation uses an external service only when enabled.
 
 ## Local development
 
@@ -25,6 +25,8 @@ The static production build is in `out/`. Use the build output with any static w
 - `src/content/resources.ts`: learning PDF titles, categories, descriptions, filenames, page counts and file sizes.
 - `public/learning-pdfs/`: the original PDF files used by the resource library and reader.
 - `src/content/navigation.ts`: main navigation.
+- `src/content/languages.ts`: supported translation languages, right-to-left language metadata and additional language links.
+- `src/components/language-selector.tsx`: opt-in, site-wide translation control and fallback.
 - `src/lib/themes.ts`: available theme and accent metadata, preference defaults.
 - `src/styles/globals.css`: actual theme tokens, typography, reusable styles and responsive layouts.
 - `public/headshot.webp`: professional portrait. Replace with a square WebP image if desired.
@@ -38,6 +40,12 @@ The project case study previews are concept illustrations; they do not depict ac
 The Learning page links to `/learning/resources/`; each entry has its own static reader route and direct download. To add a document, place a PDF in `public/learning-pdfs/` with a URL-safe filename and add its metadata to `src/content/resources.ts`. The application generates the library and reader routes from the same data.
 
 The viewer renders pages locally using PDF.js and a version-matched worker copied into `public/pdfjs/` by the prebuild/predev script. Generated reader assets are not committed. No third-party viewer or runtime service is required. The reader includes page navigation, page-number jump, zoom and extracted page text; the original document is downloadable unchanged. PDF content is published publicly through Pages, so only include files you are allowed to redistribute.
+
+## Website translation
+
+The globe button is available on every route. English is the original language. The visitor may enable the [GTranslate free website widget](https://gtranslate.io/website-translator-widget), which loads its JavaScript from `cdn.gtranslate.net` and requests machine translations of page text via Google. This integration is intended for the eligible, personal non-commercial portfolio; review the provider's terms before using it for commercial sites. The language preference and opt-in are stored locally; disabling translation reloads the original English page without the widget. Internal links in translated mode use full document navigation to allow the widget to load on a clean page. RTL languages set the document direction. No API key is included.
+
+The widget is configured with 103 target language codes plus English, based on the provider’s published language list; the provider controls actual availability. These languages include European, East Asian, Arabic and main Indian languages. More languages (including Assamese, Odia, Konkani and Sanskrit) use a Google-translated copy of the current public route in a new tab. This fallback depends on the external service; navigation and interactive functionality on the proxy may not work. Machine translations are not human-reviewed and are not independent localized SEO routes. PDFs, the introduction video, text inside images and code assets remain their original versions. External scripts can be blocked by the visitor's network or privacy settings, in which case the original English site remains available.
 
 ## GitHub Pages
 

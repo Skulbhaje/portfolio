@@ -29,6 +29,7 @@ import { articles } from "@/content/articles";
 import { themes, accents, defaults, type Prefs } from "@/lib/themes";
 import { playSound } from "@/lib/audio";
 import Dialog from "./dialog";
+import LanguageSelector from "./language-selector";
 
 function applyPrefs(p: Prefs) {
   const root = document.documentElement;
@@ -58,7 +59,7 @@ function applyPrefs(p: Prefs) {
 export default function Shell({ children }: { children: ReactNode }) {
   const [prefs, setPrefs] = useState<Prefs>(defaults),
     [ready, setReady] = useState(false),
-    [active, setActive] = useState<"theme" | "settings" | "command" | null>(
+    [active, setActive] = useState<"theme" | "settings" | "command" | "language" | null>(
       null,
     ),
     [menu, setMenu] = useState(false),
@@ -115,7 +116,12 @@ export default function Shell({ children }: { children: ReactNode }) {
   const go = (href: string) => {
     setActive(null);
     setMenu(false);
-    router.push(href);
+    const translated = document.documentElement.dataset.siteTranslation;
+    if (translated && translated !== "en") {
+      window.location.assign((process.env.NEXT_PUBLIC_BASE_PATH || "") + href);
+    } else {
+      router.push(href);
+    }
     playSound("click", prefs.sound);
   };
   useEffect(() => {
@@ -237,6 +243,17 @@ export default function Shell({ children }: { children: ReactNode }) {
             >
               <Accessibility size={19} />
             </button>
+            <button
+              className="icon-button language-trigger notranslate"
+              translate="no"
+              onClick={() => open("language")}
+              aria-label="Change language"
+              aria-haspopup="dialog"
+              aria-expanded={active === "language"}
+              title="Change language"
+            >
+              <Globe size={19} />
+            </button>
             <Link
               className="header-cv"
               href="/resume/"
@@ -329,6 +346,10 @@ export default function Shell({ children }: { children: ReactNode }) {
           </button>
         </div>
       </Dialog>
+      <LanguageSelector
+        open={active === "language"}
+        onClose={() => setActive(null)}
+      />
       <CommandDialog
         open={active === "command"}
         onClose={() => setActive(null)}
