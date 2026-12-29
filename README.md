@@ -22,7 +22,7 @@ For a local static preview with `npm run start`, build without `NEXT_PUBLIC_BASE
 - `src/content/profile.ts`: name, role, headshot, email, phone, social URLs, summary, experience, skill groups, learning topics, education.
 - `src/content/about.ts`: introduction video and poster paths, and LinkedIn recommendation excerpts. The MP4 and WebP poster are self-hosted in `public/media/`.
 - `src/content/projects.ts`: project summaries, case study details, tags, categories, status.
-- `src/content/articles.ts`: draft technical notes, sections, article URLs.
+- `src/content/articles.ts`: draft technical notes, sections, article URLs. The order controls Writing and the first three Home notes. The long-form SDD note lives in `src/content/sdd-article.ts`; optional typed content blocks are rendered by `src/components/article-content.tsx`.
 - `src/content/resources.ts`: learning PDF titles, categories, descriptions, filenames, page counts and file sizes.
 - `public/learning-pdfs/`: the original PDF files used by the resource library and reader.
 - `src/content/navigation.ts`: main navigation.

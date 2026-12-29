@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const base=process.env.NEXT_PUBLIC_BASE_PATH||'';
-const routes=['','work','about','lab','writing','learning','hire','resume','blog/microfrontends','blog/design-tokens','blog/api-contracts','blog/testing-journeys'];
+const routes=['','work','about','lab','writing','learning','hire','resume','blog/microfrontends','blog/design-tokens','blog/api-contracts','blog/testing-journeys','blog/spec-driven-development'];
 const errors=[];
 const libraryRoute='learning/resources';
 routes.push(libraryRoute);
@@ -38,6 +38,25 @@ for(const route of routes){
   const relative=decodeURIComponent(href.slice(base.length).split(/[?#]/)[0]).replace(/^\//,'');
   const target=path.join('out',relative);
   if(!fs.existsSync(target)&&!fs.existsSync(path.join(target,'index.html')))errors.push(route+': missing '+href);
+ }
+ if(route==='' || route==='writing'){
+  const noteClass=route===''?'article-card':'article-row';
+  const noteHref=base+'/blog/spec-driven-development/';
+  const links=[...html.matchAll(/<a\b[^>]*>/g)].map(m=>m[0])
+   .filter(tag=>tag.includes('class="'+noteClass+'"'))
+   .map(tag=>tag.match(/href="([^"]+)"/)?.[1]);
+  if(links[0]!==noteHref)errors.push(route+': SDD note must be listed first');
+  if(route==='writing'){
+   for(const slug of ['microfrontends','design-tokens','api-contracts','testing-journeys']){
+    if(!links.includes(base+'/blog/'+slug+'/'))errors.push(route+': missing existing note '+slug);
+   }
+  }
+ }
+ if(route==='blog/spec-driven-development'){
+  if(!html.includes('Spec-Driven Development: From Requirements to Production'))errors.push('SDD article title missing');
+  const anchors=[...html.matchAll(/href="#(section-\d+)"/g)].map(m=>m[1]);
+  if(anchors.length<11||new Set(anchors).size!==anchors.length||anchors.some(id=>!html.includes('id="'+id+'"')))errors.push('SDD article contents anchors missing/invalid');
+  if(!html.includes('class="article-code"')||!html.includes('class="article-flow"'))errors.push('SDD article commands or workflow diagram missing');
  }
  if(!html.includes('Shailendra'))errors.push(route+': branding missing');
  if(route==='' && html.includes('id="technical-skills"'))errors.push('Unexpected homepage skills wall');

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles } from "@/content/articles";
+import ArticleSectionContent from "@/components/article-content";
 import { profile } from "@/content/profile";
 import { ButtonLink, Tags } from "@/components/ui";
 import { ArrowLeft, Code2 } from "lucide-react";
@@ -56,7 +57,7 @@ export default async function Page({
         {a.sections.map((s, i) => (
           <section id={"section-" + i} key={s.title}>
             <h2>{s.title}</h2>
-            <p>{s.body}</p>
+            <ArticleSectionContent section={s} />
           </section>
         ))}
         <p className="disclaimer">
