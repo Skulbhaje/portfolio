@@ -15,6 +15,7 @@ npm run build
 ```
 
 The static production build is in `out/`. Use the build output with any static web host.
+For a local static preview with `npm run start`, build without `NEXT_PUBLIC_BASE_PATH`; the `/portfolio` base path is only for the GitHub Pages deployment.
 
 ## Content updates
 
