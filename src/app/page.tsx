@@ -24,7 +24,6 @@ import {
   ProjectActions,
 } from "@/components/ui";
 import { HeroVisual, ProjectVisual } from "@/components/visuals";
-import SkillsWall from "@/components/skills-wall";
 export default function Home() {
   return (
     <>
@@ -111,7 +110,6 @@ export default function Home() {
           <small>Architecture to deployment</small>
         </div>
       </section>
-      <SkillsWall />
       <section className="container section">
         <SectionTitle
           eyebrow="SELECTED WORK"
