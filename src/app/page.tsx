@@ -228,7 +228,10 @@ export default function Home() {
             <div key={e.company}>
               <span className="timeline-dot" />
               <small>{e.period}</small>
-              <h3>{e.company}</h3>
+              <div className="experience-company">
+                <img src={e.logo} alt="" width={44} height={44} />
+                <h3>{e.company}</h3>
+              </div>
               <p>{e.role}</p>
             </div>
           ))}

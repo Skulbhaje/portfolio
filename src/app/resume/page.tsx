@@ -36,9 +36,12 @@ export default function Page() {
           <h3>Experience</h3>
           {experience.map((e) => (
             <div key={e.company} className="resume-entry">
-              <h4>
-                {e.role} · {e.company}
-              </h4>
+              <div className="experience-company">
+                <img src={e.logo} alt="" width={44} height={44} />
+                <h4>
+                  {e.role} · {e.company}
+                </h4>
+              </div>
               <p>
                 {e.period} · {e.location}
               </p>
