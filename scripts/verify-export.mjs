@@ -46,10 +46,34 @@ for(const route of routes){
    .filter(tag=>tag.includes('class="'+noteClass+'"'))
    .map(tag=>tag.match(/href="([^"]+)"/)?.[1]);
   if(links[0]!==noteHref)errors.push(route+': SDD note must be listed first');
+  if(route===''&&links.slice(0,3).join('|')!==[
+   base+'/blog/spec-driven-development/',
+   base+'/blog/microfrontends/',
+   base+'/blog/design-tokens/'
+  ].join('|'))errors.push('Home: existing featured note order must remain SDD, Microfrontends, Design tokens');
   if(route==='writing'){
    for(const slug of ['microfrontends','design-tokens','api-contracts','testing-journeys']){
     if(!links.includes(base+'/blog/'+slug+'/'))errors.push(route+': missing existing note '+slug);
    }
+  }
+ }
+ if(route==='blog/microfrontends'){
+  const sections=[
+   'Start with the boundary, not the bundle',
+   'Prove team and release autonomy',
+   'Choose a composition point deliberately',
+   'Treat shared dependencies as policy',
+   'Make contracts survive independent change',
+   'Design for partial failure and diagnosis',
+   'Do / don’t decision checklist',
+   'Illustrative worked boundary',
+   'When a modular frontend is better'
+  ];
+  for(const section of sections)if(!html.includes(section))errors.push('Microfrontends article: missing section '+section);
+  const anchors=[...html.matchAll(/href="#(section-\d+)"/g)].map(m=>m[1]);
+  if(anchors.length!==sections.length||new Set(anchors).size!==anchors.length||anchors.some(id=>!html.includes('id="'+id+'"')))errors.push('Microfrontends article contents anchors missing/invalid');
+  for(const source of ['https://martinfowler.com/articles/micro-frontends.html','https://webpack.js.org/concepts/module-federation/']){
+   if(!html.includes(source))errors.push('Microfrontends article: missing source '+source);
   }
  }
  if(route==='blog/spec-driven-development'){
