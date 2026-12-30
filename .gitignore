@@ -4,3 +4,7 @@ out/
 *.tsbuildinfo
 .env*
 public/pdfjs/
+
+# Browser test artifacts
+test-results/
+playwright-report/

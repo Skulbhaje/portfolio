@@ -17,6 +17,31 @@ npm run build
 The static production build is in `out/`. Use the build output with any static web host.
 For a local static preview with `npm run start`, build without `NEXT_PUBLIC_BASE_PATH`; the `/portfolio` base path is only for the GitHub Pages deployment.
 
+## Engineering harness & validation
+
+The portfolio uses GitHub Spec Kit and a lightweight engineering harness to guide
+human and AI-assisted changes. Start with [AGENTS.md](AGENTS.md) and the
+[constitution](.specify/memory/constitution.md), then read:
+
+- [Architecture](docs/architecture.md)
+- [Coding standards](docs/coding-standards.md)
+- [Security guidelines](docs/security-guidelines.md)
+- [Harness workflow and release controls](docs/harness.md)
+
+Run the same complete local gate as CI:
+
+```bash
+npm ci
+npm run browser:install
+npm run validate
+```
+
+Validation includes policy lint (not a full ESLint suite), strict TypeScript,
+Node unit tests, production static export, integration verification and Chromium
+browser smoke tests. PR CI is read-only; Pages deployment is separate and uses
+the same checks. The owner must configure required PR checks/review and Pages
+environment approvals in GitHub settings where available (see harness guide).
+
 ## Content updates
 
 - `src/content/profile.ts`: name, role, headshot, email, phone, social URLs, summary, experience, skill groups, learning topics, education.
