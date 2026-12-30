@@ -6,9 +6,17 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "npx serve out",
-    "check": "tsc --noEmit",
+    "check": "npm run typecheck",
     "predev": "node scripts/prepare-pdfjs.mjs",
-    "prebuild": "node scripts/prepare-pdfjs.mjs"
+    "prebuild": "node scripts/prepare-pdfjs.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit",
+    "test:unit": "node --experimental-strip-types --test tests/unit/*.test.mjs",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs",
+    "browser:install": "playwright-core install chromium",
+    "validate": "bash scripts/validate.sh"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",
@@ -24,6 +32,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "playwright-core": "1.66.1",
     "typescript": "^5.9.3"
   }
 }

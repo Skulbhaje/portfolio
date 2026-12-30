@@ -9,9 +9,7 @@ COPY . .
 
 ENV NEXT_PUBLIC_BASE_PATH=/portfolio
 
-RUN npm run check \
-    && npm run build \
-    && node scripts/verify-export.mjs \
+RUN npm run validate -- --no-browser \
     && touch out/.nojekyll
 
 FROM scratch AS github-pages
