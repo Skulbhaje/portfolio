@@ -38,6 +38,58 @@
 .project-copy .project-actions .text-link{padding-top:0;margin-top:0;min-height:32px}
 .live-project-link{white-space:normal}.live-project-link:hover{text-decoration:underline}
 .case-content>.live-project-link{margin-top:.5rem;margin-bottom:1rem}
+
+.engineering-heading-badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.25rem}
+.engineering-heading-badges span,.engineering-card-label{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:.32rem .68rem;color:var(--accent);font-size:.77rem;font-weight:700}
+.engineering-guide{padding-top:2rem}
+.engineering-guide code{direction:ltr;unicode-bidi:isolate}
+.engineering-guide-index{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1rem;margin-bottom:3.25rem;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.engineering-guide-index .eyebrow{margin:0 .35rem 0 0}
+.engineering-guide-index a{color:var(--accent);font-size:.86rem;font-weight:700}
+.engineering-guide-index a:hover,.engineering-reference-list a:hover{text-decoration:underline;text-underline-offset:3px}
+.engineering-section{padding:0 0 3.8rem;scroll-margin-top:110px}
+.engineering-section-heading{max-width:760px;margin-bottom:1.5rem}
+.engineering-section-heading .eyebrow{margin-bottom:.55rem}
+.engineering-section-heading h2{margin-bottom:.65rem;font-size:clamp(1.7rem,3vw,2.25rem);line-height:1.18}
+.engineering-section-heading>p:last-child{color:var(--muted);max-width:70ch}
+.engineering-tech-grid,.engineering-practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.engineering-card{min-width:0;padding:1.25rem;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.engineering-card h3{margin:.75rem 0 .45rem;font-size:1.08rem;line-height:1.3}
+.engineering-card p,.engineering-step p,.engineering-delivery-step p{margin:0;color:var(--muted);font-size:.91rem}
+.engineering-structure-list{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.engineering-structure-row{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.5fr);align-items:center;gap:1rem;padding:.9rem 1.15rem;border-bottom:1px solid var(--line)}
+.engineering-structure-row:last-child{border-bottom:0}
+.engineering-structure-row code,.engineering-callout code,.engineering-validation code{overflow-wrap:anywhere;color:var(--accent);font-size:.88em}
+.engineering-structure-row p{margin:0;color:var(--muted);font-size:.91rem}
+.engineering-step-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;margin:0;padding:0;list-style:none}
+.engineering-step{min-width:0;padding:1.15rem;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.engineering-step-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:.79rem;font-weight:800}
+.engineering-step h3,.engineering-delivery-step h3{margin:.8rem 0 .4rem;font-size:1rem;line-height:1.3}
+.engineering-callout{display:flex;align-items:flex-start;gap:.8rem;margin-top:1rem;padding:1rem 1.15rem;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:14px;background:var(--soft);color:var(--ink)}
+.engineering-callout>svg{flex:0 0 auto;color:var(--accent);margin-top:.15rem}
+.engineering-callout p{margin:0;font-size:.9rem}
+.engineering-practice-card>svg{color:var(--accent)}
+.engineering-practice-card h3{margin-top:.8rem}
+.engineering-difference{margin:1rem 0 0;padding:1.05rem 1.2rem;border-inline-start:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--soft);font-size:.94rem}
+.engineering-delivery-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.engineering-delivery-step{min-width:0;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.engineering-delivery-number{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:.8rem;font-weight:800}
+.engineering-delivery-step h3{margin-top:.7rem}
+.engineering-validation{display:flex;align-items:flex-start;gap:.85rem;margin-top:1rem;padding:1.2rem;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.engineering-validation-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--soft);color:var(--accent)}
+.engineering-validation h3{margin:0 0 .35rem;font-size:1.02rem}
+.engineering-validation p{margin:0;color:var(--muted);font-size:.91rem}
+.engineering-reference-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0;padding:0;list-style:none}
+.engineering-reference-list a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--accent);font-size:.9rem;font-weight:700}
+.engineering-reference-list svg{flex:0 0 auto}
+@media(max-width:900px){.engineering-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}.engineering-delivery-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.engineering-guide{padding-top:1.4rem}.engineering-guide-index{gap:.65rem .85rem;margin-bottom:2.5rem;padding:.9rem}.engineering-guide-index .eyebrow{width:100%}.engineering-section{padding-bottom:2.8rem}.engineering-tech-grid,.engineering-practice-grid,.engineering-step-list,.engineering-delivery-list,.engineering-reference-list{grid-template-columns:1fr}.engineering-structure-row{grid-template-columns:1fr;gap:.35rem;padding:.85rem}.engineering-callout,.engineering-validation{padding:.95rem;gap:.65rem}}
+.lab-engineering-guide{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2rem 2.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.lab-engineering-guide>div{max-width:680px}
+.lab-engineering-guide .eyebrow{margin-bottom:.55rem}
+.lab-engineering-guide h2{margin-bottom:.5rem;font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.2}
+.lab-engineering-guide p:last-child{margin:0;color:var(--muted)}
+@media(max-width:560px){.lab-engineering-guide{align-items:flex-start;flex-direction:column;gap:1.2rem;padding:1.35rem}.lab-engineering-guide .button{width:100%;justify-content:center}}
 .project-visual.nirvana{background:linear-gradient(135deg,#fff6dc,#76c0ec)}
 .project-visual.fitness{background:linear-gradient(135deg,#313431,#101211)}
 .project-visual.aai{background:linear-gradient(135deg,#e7e2f3,#f3dfc3)}

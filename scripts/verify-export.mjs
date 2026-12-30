@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const base=process.env.NEXT_PUBLIC_BASE_PATH||'';
-const routes=['','work','about','lab','writing','learning','hire','resume','blog/microfrontends','blog/design-tokens','blog/api-contracts','blog/testing-journeys','blog/spec-driven-development'];
+const routes=['','work','about','lab','writing','learning','hire','resume','engineering','blog/microfrontends','blog/design-tokens','blog/api-contracts','blog/testing-journeys','blog/spec-driven-development'];
 const errors=[];
 const libraryRoute='learning/resources';
 routes.push(libraryRoute);
@@ -81,6 +81,11 @@ for(const route of routes){
   const anchors=[...html.matchAll(/href="#(section-\d+)"/g)].map(m=>m[1]);
   if(anchors.length<11||new Set(anchors).size!==anchors.length||anchors.some(id=>!html.includes('id="'+id+'"')))errors.push('SDD article contents anchors missing/invalid');
   if(!html.includes('class="article-code"')||!html.includes('class="article-flow"'))errors.push('SDD article commands or workflow diagram missing');
+ }
+ if(route==='engineering'){
+  for(const section of ['Technology choices','Project structure','Spec-Driven Development','Harness Engineering','From change to deployment']){
+   if(!html.includes(section))errors.push('Engineering guide: missing '+section);
+  }
  }
  if(!html.includes('Shailendra'))errors.push(route+': branding missing');
  if(route==='' && html.includes('id="technical-skills"'))errors.push('Unexpected homepage skills wall');
