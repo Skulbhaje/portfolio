@@ -64,6 +64,31 @@ test('discover featured note, keyboard-open Writing article and return', { timeo
   assert(await page.locator('.article-row').count() >= 5);
 }));
 
+test('discover and read the Engineering guide on desktop and mobile', { timeout: 60000 }, async () => journey(async page => {
+  await page.goto(server.baseUrl + '/');
+  const mainNavigation = page.getByRole('navigation', { name: 'Main navigation' });
+  assert.equal(await mainNavigation.getByRole('link', { name: 'Engineering', exact: true }).count(), 0);
+  await page.goto(server.baseUrl + '/lab/');
+  const link = page.getByRole('link', { name: 'Read the engineering guide', exact: true });
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/engineering/');
+  await page.getByRole('heading', { name: 'Inside the portfolio', level: 1, exact: true }).waitFor();
+  for (const heading of ['Technology choices', 'Project structure', 'Spec-Driven Development',
+    'Harness Engineering', 'From change to deployment']) {
+    await page.getByRole('heading', { name: heading, exact: true }).waitFor();
+  }
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflow at ' + width);
+  }
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'plum'; document.documentElement.dir = 'rtl'; });
+  assert(await page.evaluate(() => (
+    document.documentElement.scrollWidth <= innerWidth + 1 &&
+    getComputedStyle(document.querySelector('.engineering-guide code')).direction === 'ltr'
+  )), 'RTL layout overflow or technical identifiers changed direction');
+}, { width: 1440, height: 900 }));
+
 test('mobile About skills and SDD article stay readable; translation stays opt-in', { timeout: 60000 }, async () => journey(async page => {
   await page.goto(server.baseUrl + '/about/#skills');
   await page.getByRole('heading', { name: 'Technical skills', exact: true }).waitFor();

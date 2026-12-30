@@ -20,11 +20,21 @@ test('existing export verifier passes on the built portfolio', () => {
 
 test('core routes and deep links return actual exported HTML', async () => {
   for (const route of ['/', '/work/', '/about/', '/lab/', '/writing/', '/learning/',
-    '/learning/resources/', '/learning/resources/react-nextjs/', '/blog/spec-driven-development/', '/hire/', '/resume/']) {
+    '/learning/resources/', '/learning/resources/react-nextjs/', '/blog/spec-driven-development/', '/hire/', '/resume/', '/engineering/']) {
     const response = await fetch(server.baseUrl + route);
     assert.equal(response.status, 200, route);
     assert.match(response.headers.get('content-type'), /^text\/html/, route);
     assert.match(await response.text(), /Shailendra/, route);
+  }
+});
+
+test('Engineering guide explains the stack, structure, practices, and delivery flow', async () => {
+  const response = await fetch(server.baseUrl + '/engineering/');
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  for (const heading of ['Technology choices', 'Project structure', 'Spec-Driven Development',
+    'Harness Engineering', 'From change to deployment']) {
+    assert.ok(html.includes(heading), 'Missing Engineering guide topic: ' + heading);
   }
 });
 
