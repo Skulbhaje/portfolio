@@ -49,9 +49,8 @@ export default function Home() {
             <br /> <span>Simple experiences.</span>
           </h1>
           <p className="hero-intro">
-            I'm <strong>Shailendra Kulbhaje</strong>, a Senior Software Engineer
-            building scalable, dependable interfaces for enterprise and
-            financial products.
+            I'm <strong>Shailendra Kulbhaje</strong>, Senior Front-End & Full-Stack Engineer. For <strong>9+ years</strong>of experience driving end-to-end ownership of<strong>Enterprise, Banking, HR and Fintech products</strong> 
+            in Angular, React and Javascript, on Java, Node and AWS: with Best AI Development Practices.
           </p>
           <p className="hero-sub">
             9+ years in engineering · frontend architecture · microfrontends ·
